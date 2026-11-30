@@ -53,7 +53,10 @@ export default defineConfig({
   ],
   webServer: {
     command: `pnpm dev --port ${PORT}`,
-    env: { GREENFIELD_FIGCRAFT_CLI_URL: 'off' },
+    env: {
+      GREENFIELD_FIGCRAFT_CLI_URL: 'off',
+      ANTHROPIC_BASE_URL: `http://127.0.0.1:${process.env.STUB_MODEL_PORT ?? 35416}`,
+    },
     cwd: '../..',
     url: `http://localhost:${PORT}/editor/index.html`,
     reuseExistingServer: true,
