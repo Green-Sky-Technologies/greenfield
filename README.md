@@ -153,7 +153,9 @@ automatically.
 `greenfield_e2e`). Each run creates and then deletes its own users and organizations. If a run dies
 first, the next run cleans up, or run `pnpm exec tsx apps/web/e2e/app/cleanup.ts`. The server runs
 with `GREENFIELD_FIGCRAFT_CLI_URL=off`, so agent jobs fail at once instead of starting a Vercel
-Sandbox. `e2e:editor` uses the same setup with `next dev` on port 3101.
+Sandbox. `e2e:editor` uses the same setup with `next dev` on port 3101, and points the model at
+the agent specs' scripted stub (`ANTHROPIC_BASE_URL=http://127.0.0.1:35416`, or `$STUB_MODEL_PORT`).
+A dev server you start yourself and let the suite reuse needs both variables.
 
 ## Repository layout
 
